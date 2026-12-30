@@ -42,7 +42,7 @@ export const projects: Project[] = [
     status: "Live on Google Play",
     summary:
       "A marketplace where customers find and book local skilled workers such as electricians, plumbers and carpenters.",
-    role: "Designed, built and published by me as my final year project. A later redesign, developed with Ashfaq Khan, is in the GitHub repository.",
+    role: "Designed, built and published by me as my final year project.",
     problem:
       "People often find an electrician or a plumber by asking around. HireNear puts local workers in one place, so a customer can compare them, book one for a set date and time, and follow what happens next.",
     features: [
