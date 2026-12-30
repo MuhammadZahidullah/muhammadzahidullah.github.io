@@ -70,10 +70,6 @@ export const projects: Project[] = [
         label: "HireNear on Google Play",
         href: "https://play.google.com/store/apps/details?id=com.hirenear.myapp",
       },
-      {
-        label: "HireNear code on GitHub",
-        href: "https://github.com/MuhammadZahidullah/hire_near_fyp",
-      },
     ],
     screenshots: [
       {

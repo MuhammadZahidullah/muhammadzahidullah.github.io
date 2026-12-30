@@ -21,8 +21,8 @@ export default function ProjectsPage() {
             My <span className="gradient-text">Projects</span>
           </>
         }
-        tagline="Real Apps, Real Code"
-        text="Each project has a short case study: the problem, what I did and one technical decision explained. The code is on GitHub."
+        tagline="Real Apps, Explained"
+        text="Each project has a short case study: the problem, what I did and one technical decision explained."
         art={{ src: "/images/art/projects.webp", width: 540, height: 360 }}
       >
         <ButtonLink href={site.github} arrow>
