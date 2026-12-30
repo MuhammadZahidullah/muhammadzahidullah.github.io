@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -11,11 +11,11 @@ export default function NotFound() {
         This address doesn&apos;t match a page on the site. It may have been typed incorrectly or
         moved.
       </p>
-      <p className="mt-6">
-        <Link href="/" className="link text-lg">
+      <div className="mt-8">
+        <ButtonLink href="/" arrow>
           Go to the home page
-        </Link>
-      </p>
+        </ButtonLink>
+      </div>
     </div>
   );
 }

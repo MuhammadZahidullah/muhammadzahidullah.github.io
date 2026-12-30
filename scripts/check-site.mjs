@@ -6,8 +6,13 @@ import { test } from "node:test";
 const origin = "https://muhammadzahidullah.github.io";
 const pages = {
   "/": "out/index.html",
+  "/about/": "out/about/index.html",
+  "/skills/": "out/skills/index.html",
+  "/projects/": "out/projects/index.html",
+  "/contact/": "out/contact/index.html",
   "/projects/hirenear/": "out/projects/hirenear/index.html",
   "/projects/suffah-education/": "out/projects/suffah-education/index.html",
+  "/projects/portfolio/": "out/projects/portfolio/index.html",
 };
 const read = (file) => readFileSync(file, "utf8");
 const visibleText = (html) =>
@@ -40,8 +45,10 @@ for (const [path, file] of Object.entries({ ...pages, "/404": "out/404.html" }))
     }
   });
 
-  test(`${path} describes every image`, () => {
-    for (const tag of read(file).match(/<img [^>]*>/g) ?? []) assert.match(tag, /alt="[^"]{10,}"/);
+  test(`${path} describes every image, or marks it as decoration`, () => {
+    for (const tag of read(file).match(/<img [^>]*>/g) ?? []) {
+      assert.match(tag, tag.includes("/images/art/") ? /alt="/ : /alt="[^"]{10,}"/);
+    }
   });
 }
 
@@ -82,5 +89,12 @@ test("no placeholder text or exaggerated wording", () => {
       visibleText(read(file)),
       /lorem|placeholder|coming soon|\bTODO\b|senior|\bexpert|world-class|\d+%/i,
     );
+  }
+});
+
+test("skills that are still being learned are marked", () => {
+  const text = visibleText(read(pages["/skills/"])).replace(/\s+/g, " ");
+  for (const skill of ["React and Next.js", "LLM integration", "Cloud computing", "Tailwind CSS"]) {
+    assert.ok(text.includes(`${skill} Learning`), `${skill} isn't marked as learning`);
   }
 });

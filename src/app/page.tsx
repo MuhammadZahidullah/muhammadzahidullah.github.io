@@ -1,21 +1,23 @@
-import { ProjectSection } from "@/components/project-section";
+import Image from "next/image";
+import Link from "next/link";
+import { Icon } from "@/components/icon";
+import { ProjectCard } from "@/components/project-card";
+import { ButtonLink, Heading, IconTile, SocialLinks, TalkBanner } from "@/components/ui";
 import { projects } from "@/content/projects";
-import { about, education, freelance, languages, site, skillGroups } from "@/content/site";
+import { services, site, technologies } from "@/content/site";
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
   url: site.url,
-  jobTitle: "Software Engineer",
+  jobTitle: "Flutter Developer",
   description: site.description,
   email: `mailto:${site.email}`,
   sameAs: [site.github, site.linkedin],
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Swat" },
-  knowsAbout: skillGroups[0]?.skills,
+  knowsAbout: technologies.filter(({ learning }) => !learning).map(({ name }) => name),
 };
-
-const button = "inline-block rounded-md border px-5 py-3 font-semibold";
 
 export default function HomePage() {
   return (
@@ -25,97 +27,109 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
       />
 
-      <section className="shell pb-20 pt-12 sm:pb-28 sm:pt-20">
-        <h1 className="max-w-5xl text-[clamp(2.5rem,7.6vw,5.75rem)] leading-[1.04]">
-          {site.headline}
-        </h1>
-        <div className="mt-8 grid gap-x-12 gap-y-8 lg:mt-12 lg:grid-cols-2">
-          <p className="max-w-xl text-lg sm:text-xl">{site.intro}</p>
-          <div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="#projects"
-                className={`${button} border-accent bg-accent text-paper hover:border-ink hover:bg-ink`}
-              >
-                View projects
-              </a>
-              <a href={`mailto:${site.email}`} className={`${button} border-ink hover:bg-wash`}>
-                Email me
-              </a>
-              {site.cv && (
-                <a href={site.cv} download className={`${button} border-ink hover:bg-wash`}>
-                  Download CV
-                </a>
-              )}
-            </div>
-            <ul className="mt-4 flex gap-6">
-              <li>
-                <a href={site.github} className="link inline-block py-2">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href={site.linkedin} className="link inline-block py-2">
-                  LinkedIn
-                </a>
-              </li>
-            </ul>
-            <p className="mt-3 text-muted">{site.availability}</p>
+      <section className="shell grid items-end gap-x-4 gap-y-10 pt-10 lg:grid-cols-[1.25fr_1fr]">
+        <div className="lg:pb-14">
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-violet bg-panel px-4 py-1.5 text-base font-medium">
+            <Icon name="code-xml" className="size-4 text-lilac" />
+            {site.ambition}
+          </p>
+          <h1 className="mt-6 text-4xl min-[400px]:text-5xl sm:text-6xl">
+            Hi, I&apos;m <span className="gradient-text block pb-1">{site.name}.</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-2xl font-medium leading-snug sm:text-3xl">
+            Building Modern Applications &amp; Exploring the Future of{" "}
+            <span className="text-lilac">AI.</span>
+          </p>
+          <p className="mt-5 max-w-xl text-lg text-soft">
+            I&apos;m a software engineering graduate who builds mobile apps with Flutter and
+            Firebase. I built and published HireNear on Google Play, and I&apos;m now learning
+            modern web technologies and AI.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <ButtonLink href="/projects/" icon="rocket" arrow>
+              View My Projects
+            </ButtonLink>
+            <ButtonLink href="/contact/" icon="mail" outline>
+              Let&apos;s Connect
+            </ButtonLink>
+            {site.cv && (
+              <ButtonLink href={site.cv} outline>
+                Download CV
+              </ButtonLink>
+            )}
+            <SocialLinks />
           </div>
         </div>
+        <Image
+          src="/images/art/portrait.webp"
+          alt="Illustration of a developer in a dark hoodie working at a laptop"
+          width={444}
+          height={428}
+          loading="eager"
+          fetchPriority="high"
+          className="art-fade h-auto w-full max-lg:mx-auto max-lg:max-w-md"
+        />
       </section>
 
-      <section id="projects" className="shell">
-        <h2 className="sr-only">Projects</h2>
-        <div className="space-y-24 sm:space-y-32">
-          {projects.map((project, index) => (
-            <ProjectSection key={project.slug} project={project} priority={index === 0} />
+      <section aria-label="What I do" className="shell mt-6">
+        <ul className="grid gap-5 lg:grid-cols-3">
+          {services.map(({ title, short, icon }) => (
+            <li key={title}>
+              <Link href="/skills/" className="panel flex h-full items-center gap-4 p-5 hover:border-lilac">
+                <IconTile name={icon} />
+                <span className="flex-1">
+                  <span className="block text-lg font-semibold">{title}</span>
+                  <span className="block text-base leading-snug text-soft">{short}</span>
+                </span>
+                <Icon name="arrow-right" className="size-5 text-lilac" />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section id="skills" className="shell mt-24 sm:mt-32">
-        <h2 className="text-4xl sm:text-5xl">Skills</h2>
-        <dl className="mt-8 border-t border-line">
-          {skillGroups.map((group) => (
-            <div
-              key={group.name}
-              className="grid gap-x-12 gap-y-1 border-b border-line py-5 lg:grid-cols-[1fr_2fr]"
-            >
-              <dt className="font-semibold text-accent">{group.name}</dt>
-              <dd className="text-lg sm:text-xl">{group.skills.join(", ")}</dd>
-            </div>
+      <section className="shell mt-20">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <Heading>Featured Projects</Heading>
+          <Link
+            href="/projects/"
+            className="inline-flex items-center gap-2 py-2 font-semibold text-lilac underline-offset-4 hover:underline"
+          >
+            View All Projects <Icon name="arrow-right" className="size-4" />
+          </Link>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} />
+            </li>
           ))}
-        </dl>
+        </ul>
       </section>
 
-      <section id="about" className="shell mt-24 sm:mt-32">
-        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[2fr_1fr]">
-          <div>
-            <h2 className="text-4xl sm:text-5xl">About me</h2>
-            <div className="mt-8 max-w-2xl space-y-5 text-lg">
-              {about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-          <div className="space-y-10 lg:pt-3">
-            <div>
-              <h2 className="text-2xl">Education</h2>
-              <p className="mt-3 font-semibold">{education.degree}</p>
-              <p>{education.school}</p>
-            </div>
-            <div>
-              <h2 className="text-2xl">Languages</h2>
-              <p className="mt-3">{languages}</p>
-            </div>
-            <div>
-              <h2 className="text-2xl">Freelance work</h2>
-              <p className="mt-3">{freelance}</p>
-            </div>
-          </div>
+      <section className="shell mt-20 grid items-center gap-x-10 gap-y-8 lg:grid-cols-2">
+        <Image
+          src="/images/art/desk.webp"
+          alt=""
+          width={505}
+          height={250}
+          loading="lazy"
+          className="art-fade h-auto w-full"
+        />
+        <div>
+          <Heading>A Little About Me</Heading>
+          <p className="mb-7 mt-5 text-lg text-soft">
+            My journey started with mobile development, and most of my practical work has been in
+            Flutter. I&apos;m now expanding into full-stack and AI-powered systems, because I want
+            to build complete products, not only the mobile side.
+          </p>
+          <ButtonLink href="/about/" arrow>
+            Explore My Journey
+          </ButtonLink>
         </div>
       </section>
+
+      <TalkBanner title="Have an Idea? Let's Build Something Great." text={site.availability} />
     </>
   );
 }

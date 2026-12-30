@@ -6,12 +6,6 @@ const hanken = localFont({
   variable: "--font-hanken",
 });
 
-const young = localFont({
-  src: "./fonts/young-serif.woff2",
-  weight: "400",
-  variable: "--font-young",
-});
-
 // These two files hold only the letters in Suffah Education's Urdu and Arabic names.
 const nastaliq = localFont({
   src: "./fonts/nastaliq-suffah.woff2",
@@ -29,6 +23,4 @@ const amiri = localFont({
   adjustFontFallback: false,
 });
 
-export const fontVariables = [hanken, young, nastaliq, amiri]
-  .map((font) => font.variable)
-  .join(" ");
+export const fontVariables = [hanken, nastaliq, amiri].map((font) => font.variable).join(" ");

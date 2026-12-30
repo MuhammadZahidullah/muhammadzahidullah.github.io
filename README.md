@@ -29,10 +29,10 @@ npm test
 
 | To change | Edit |
 |---|---|
-| Introduction, skills, about, contact | `src/content/site.ts` |
+| Contact details, services, skills | `src/content/site.ts` |
+| Introduction and page text | `src/app/page.tsx` and the `page.tsx` in each folder of `src/app/` |
 | Projects and case studies | `src/content/projects.ts` |
 | Colors and fonts | `src/app/globals.css`, `src/app/fonts.ts` |
-| Page layout | `src/app/page.tsx`, `src/app/projects/[slug]/page.tsx` |
 
 **Add screenshots:** put WebP files in `public/images/` and list them under the project's `screenshots`.
 
@@ -40,6 +40,8 @@ npm test
 
 **Add "What I learned":** fill in `reflection` for a project. The two sections appear by themselves.
 
-## Fonts
+The contact form has no server. It opens the visitor's own email app with the message filled in.
 
-Young Serif, Hanken Grotesk, Noto Nastaliq Urdu and Amiri, all under the SIL Open Font License. License texts are in `src/app/fonts/licenses/`.
+## Fonts and icons
+
+Hanken Grotesk, Noto Nastaliq Urdu and Amiri are under the SIL Open Font License; see `src/app/fonts/licenses/`. Icons are from Lucide and Simple Icons; see `licenses/icons.txt`.

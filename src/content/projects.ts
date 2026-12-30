@@ -6,8 +6,14 @@ export type Screenshot = {
   height: number;
 };
 
+export type Category = "Mobile Apps" | "Web Apps" | "Firebase";
+
 export type Project = {
   slug: string;
+  categories: Category[];
+  /** The few technologies shown on the project's card. */
+  tags: string[];
+  logo?: string;
   name: string;
   /** The app's name in the other languages it runs in. */
   localNames?: { text: string; lang: "ur" | "ar" }[];
@@ -30,6 +36,8 @@ const phone = { width: 630, height: 1278 };
 export const projects: Project[] = [
   {
     slug: "hirenear",
+    categories: ["Mobile Apps", "Firebase"],
+    tags: ["Flutter", "Firebase", "Provider"],
     name: "HireNear",
     status: "Live on Google Play",
     summary:
@@ -96,6 +104,9 @@ export const projects: Project[] = [
   },
   {
     slug: "suffah-education",
+    categories: ["Mobile Apps", "Firebase"],
+    tags: ["Flutter", "Firebase", "Clean Architecture"],
+    logo: "/images/suffah-logo.webp",
     name: "Suffah Education",
     localNames: [
       { text: "صفہ ایجوکیشن", lang: "ur" },
@@ -154,6 +165,41 @@ export const projects: Project[] = [
       {
         label: "Suffah Education code on GitHub",
         href: "https://github.com/MuhammadZahidullah/madrasa_sofa/tree/suffah-mvp-completion",
+      },
+    ],
+    screenshots: [],
+  },
+  {
+    slug: "portfolio",
+    categories: ["Web Apps"],
+    tags: ["Next.js", "React", "TypeScript"],
+    name: "This Portfolio",
+    status: "Live on the web",
+    summary: "The website you're reading, built with modern web tools as I learn full-stack work.",
+    role: "I set the direction, content and visual design, and built it with AI assistance.",
+    problem:
+      "An employer should be able to see what I've built, and check it, in a minute or two. This site puts working links and real screenshots first.",
+    features: [
+      "Works on phones, tablets and computers",
+      "Built to work with a keyboard and screen readers",
+      "Each project has its own case study",
+    ],
+    howItWorks: [
+      "The text and project details live in two content files, separate from the page layouts.",
+      "Each change is built and tested automatically on GitHub, then published to GitHub Pages.",
+    ],
+    decision: {
+      title: "Plain files, no server",
+      body: [
+        "Nothing on this site changes from one visitor to the next, so every page is built ahead of time and served as a plain file.",
+        "That keeps it fast and free to host, with no server to maintain.",
+      ],
+    },
+    builtWith: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GitHub Actions"],
+    links: [
+      {
+        label: "Portfolio code on GitHub",
+        href: "https://github.com/MuhammadZahidullah/muhammadzahidullah.github.io",
       },
     ],
     screenshots: [],
