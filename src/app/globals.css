@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --paper: #f6f5ef;
+  --ink: #1b211d;
+  --muted: #58615b;
+  --line: #d9dad0;
+  --accent: #14532d;
+  --wash: #e4ebe1;
+}
+
+/* Dark colors: chosen with the switch, or by the device when JavaScript is off. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171b18;
+  --ink: #eceee7;
+  --muted: #a5aea7;
+  --line: #323933;
+  --accent: #8ccba0;
+  --wash: #213027;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #171b18;
+    --ink: #eceee7;
+    --muted: #a5aea7;
+    --line: #323933;
+    --accent: #8ccba0;
+    --wash: #213027;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-wash: var(--wash);
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-serif: var(--font-young), Georgia, serif;
+  --font-urdu: var(--font-nastaliq), serif;
+  --font-arabic: var(--font-amiri), serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Links inside running text and lists. */
+@utility link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* Controls that do nothing without JavaScript stay hidden without it. */
+:root:not([data-theme]) .needs-js {
+  display: none;
+}
+
+.theme-moon,
+:root[data-theme="dark"] .theme-sun {
+  display: block;
+}
+.theme-sun,
+:root[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
